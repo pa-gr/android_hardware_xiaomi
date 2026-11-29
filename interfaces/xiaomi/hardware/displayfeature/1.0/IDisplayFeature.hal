@@ -22,9 +22,10 @@ interface IDisplayFeature {
     setFeature(uint32_t displayId, uint32_t caseId, uint32_t modeId, uint32_t cookie) generates (Status status);
     registerCallback(uint32_t displayId, IDisplayFeatureCallback callback) generates (Status status);
     setFunction(uint32_t displayId, uint32_t caseId, uint32_t modeId, uint32_t cookie) generates (Status status);
-    sendMessage(uint32_t index, uint32_t value, string cmd);
-    notifyBrightness(uint32_t brightness);
+    oneway sendMessage(uint32_t index, uint32_t value, string cmd);
+    oneway notifyBrightness(uint32_t brightness);
     sendPanelCommand(string cmd) generates (Status status);
     sendRefreshCommand() generates (Status status);
     sendPostProcCommand(uint32_t cmd, uint32_t value) generates (Status status);
+    dumpDebugInfo() generates (string info);
 };
