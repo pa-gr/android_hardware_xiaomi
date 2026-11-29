@@ -1,0 +1,19 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.xiaomi.sensor.citsensorservice@1.1;
+
+/**
+ * Reconstructed from the stock vendor.xiaomi.sensor.citsensorservice@1.1 library. The method
+ * order (transaction codes 1-4) and type sizes must stay as they are.
+ */
+interface ICitSensorService {
+    initGpioHallSensorListener() generates (int32_t ret);
+
+    deinitGpioHallSensorListener() generates (int32_t ret);
+
+    getHallEvent() generates (int32_t event);
+
+    send_ssc_oem_test_msg(ssc_oem_test_msg msg) generates (ssc_oem_test_msg result);
+};

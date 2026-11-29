@@ -1,0 +1,13 @@
+hidl_interface {
+    name: "vendor.xiaomi.sensor.citsensorservice@1.1",
+    root: "vendor.xiaomi",
+    system_ext_specific: true,
+    srcs: [
+        "types.hal",
+        "ICitSensorService.hal",
+    ],
+    interfaces: [
+        "android.hidl.base@1.0",
+    ],
+    gen_java: false,
+}

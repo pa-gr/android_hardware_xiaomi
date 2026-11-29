@@ -1,0 +1,19 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.xiaomi.sensor.citsensorservice@1.1;
+
+/**
+ * Message for a sensor calibration / self test request.
+ *
+ * Same layout as the start of @2.0::oem_msg, with fewer data slots.
+ */
+struct ssc_oem_test_msg {
+    /** Sensor type the message is for. */
+    int32_t sensorType;
+    /** Unknown, always 0 in the known users. */
+    int32_t reserved;
+    /** Request arguments; data[1] selects the request. Results are returned in place. */
+    float[16] data;
+};

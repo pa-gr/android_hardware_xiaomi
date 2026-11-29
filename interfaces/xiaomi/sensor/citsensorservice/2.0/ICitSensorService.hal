@@ -1,0 +1,15 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.xiaomi.sensor.citsensorservice@2.0;
+
+import @1.1::ICitSensorService;
+
+/**
+ * Reconstructed from the stock vendor.xiaomi.sensor.citsensorservice@2.0 library. The method
+ * order (transaction code 5) and type sizes must stay as they are.
+ */
+interface ICitSensorService extends @1.1::ICitSensorService {
+    msg_transfer(oem_msg msg) generates (oem_msg result);
+};

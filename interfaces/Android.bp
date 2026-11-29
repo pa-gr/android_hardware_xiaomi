@@ -130,14 +130,6 @@ prebuilt_hidl_interfaces {
 }
 
 prebuilt_hidl_interfaces {
-    name: "hidl_vendor_xiaomi_sensor_citsensorservice_interface",
-    interfaces: [
-        "vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService",
-        "vendor.xiaomi.sensor.citsensorservice@2.0::ICitSensorService",
-    ],
-}
-
-prebuilt_hidl_interfaces {
     name: "hidl_vendor_xiaomi_sensor_communicate_interface",
     interfaces: [
         "vendor.xiaomi.sensor.communicate@1.0::ISensorCommunicate",

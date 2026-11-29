@@ -1,0 +1,23 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package vendor.xiaomi.sensor.citsensorservice@2.0;
+
+/**
+ * Message for ICitSensorService::msg_transfer().
+ *
+ * data[1] selects the request, e.g.:
+ *  -9: ask the ambient light sensor algorithm to capture the screen content above the sensor
+ *      (concurrent writeback through DisplayConfig). The message is returned unchanged.
+ * -10: collect sensor data; the result is returned in data[0].
+ * Other values are passed on to the sensor calibration library.
+ */
+struct oem_msg {
+    /** Sensor type the message is for. */
+    int32_t sensorType;
+    /** Unknown, always 0 in the known users. */
+    int32_t reserved;
+    /** Request arguments; results are returned in place. */
+    float[64] data;
+};
