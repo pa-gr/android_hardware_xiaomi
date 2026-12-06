@@ -10,12 +10,14 @@
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
+#include <hidl/HidlTransportSupport.h>
 
 using ::aidl::android::hardware::biometrics::fingerprint::Fingerprint;
 using ::aidl::android::hardware::biometrics::fingerprint::FingerprintConfig;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(0);
+    ::android::hardware::configureRpcThreadpool(1, false /* callerWillJoin */);
 
     std::shared_ptr<FingerprintConfig> config = std::make_shared<FingerprintConfig>();
     config->init();

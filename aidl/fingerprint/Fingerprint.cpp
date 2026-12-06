@@ -74,6 +74,14 @@ Fingerprint::Fingerprint(std::shared_ptr<FingerprintConfig> config) : mConfig(st
         }
     }
 
+    if (mDevice && mDevice->extCmd) {
+        mXiaomiFingerprint = new XiaomiFingerprint(mDevice);
+        if (mXiaomiFingerprint->registerAsService() != ::android::OK) {
+            ALOGE("Can't register IXiaomiFingerprint");
+            mXiaomiFingerprint = nullptr;
+        }
+    }
+
     std::string sensorTypeProp = mConfig->get<std::string>("type");
     if (sensorTypeProp == "udfps" || sensorTypeProp == "udfps_optical") {
         if (sensorTypeProp == "udfps") {
@@ -191,6 +199,10 @@ std::vector<SensorLocation> Fingerprint::getSensorLocations() {
     }
 
     return locations;
+}
+
+::android::hardware::Return<int32_t> XiaomiFingerprint::extCmd(int32_t cmd, int32_t param) {
+    return mDevice->extCmd(mDevice, cmd, param);
 }
 
 void Fingerprint::notify(const fingerprint_msg_t* msg) {
